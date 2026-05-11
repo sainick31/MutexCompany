@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Homepage";
+}
+
+<div class="text-center">
+
+    <h1 class="display-4 fw-bold mb-5">
+        Welcome to Homepage
+    </h1>
+
+    <div class="d-flex justify-content-center gap-4">
+
+        <!-- SHOW EMPLOYEES -->
+
+        <a asp-action="Show"
+               class="btn btn-primary btn-lg shadow-sm px-4 py-2">
+
+            <i class="fa-solid fa-users"></i>
+            Show All Employees
+
+        </a>
+
+        <!-- CREATE EMPLOYEE -->
+
+        <a asp-action="Create"
+               class="btn btn-success btn-lg shadow-sm px-4 py-2">
+
+            <i class="fa-solid fa-user-plus"></i>
+            Create New Employee
+
+        </a>
+
+    </div>
+
+</div>
