@@ -11,6 +11,34 @@ namespace MutexCompany.Controllers
         {
             _repo = repo;
         }
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+
+        // SAVE ADMIN
+
+        [HttpPost]
+        public async Task<IActionResult> Register(Admin data)
+        {
+            if (ModelState.IsValid)
+            {
+                var res = new DAL.Models.Admin
+                {
+                    Email = data.Email,
+                    Password = data.Password
+                };
+
+                await _repo.RegisterAdmin(res);
+
+                return RedirectToAction("Login");
+            }
+
+            return View(data);
+        }
         [HttpGet]
         public async Task<IActionResult> Login()
         {

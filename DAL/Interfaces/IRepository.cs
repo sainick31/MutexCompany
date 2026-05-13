@@ -11,6 +11,7 @@ namespace DAL.Interfaces
     {
         public Task<bool> Authenticate(Admin admin);
         public Task<bool> AddEmployee(Employee newEmployee);
+        Task RegisterAdmin(Admin data);
         public Task<Employee> GetDetails(int id);
         public Task<List<Employee>> GetEmployees();
     }

@@ -26,6 +26,13 @@ namespace DAL.Repository
             await _context.Employee.AddAsync(newEmployee);
             return await _context.SaveChangesAsync() > 0;
         }
+
+        public async Task RegisterAdmin(Admin data)
+        {
+            await _context.Admin.AddAsync(data);
+
+            await _context.SaveChangesAsync();
+        }
         public async Task<Employee> GetDetails(int id)
         {
             var res = await (from e in _context.Employee select e).FirstOrDefaultAsync(x => x.Id == id);
